@@ -567,13 +567,28 @@
     appId: "ТВОЙ_APP_ID"
   };
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
+  try {
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-  window.firebaseAuth = auth;
-  window.firebaseDb = db;
-  window.firebaseFuncs = { signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, onAuthStateChanged, signOut, doc, setDoc, getDoc };
+    window.firebaseAuth = auth;
+    window.firebaseDb = db;
+    window.firebaseFuncs = { signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, onAuthStateChanged, signOut, doc, setDoc, getDoc };
+
+    // Отслеживаем состояние входа
+    onAuthStateChanged(auth, (user) => {
+        window.currentFirebaseUser = user;
+        if (window.updateProfileDot) window.updateProfileDot();
+        if (user) {
+            if (window.renderLoggedIn) window.renderLoggedIn(user.email);
+        } else {
+            if (window.renderAuthForms) window.renderAuthForms();
+        }
+    });
+  } catch(e) {
+    console.error("Firebase init error:", e);
+  }
 </script>
 
 <script>
@@ -681,7 +696,6 @@
         }
     }
 
-    let profile = load(KEYS.PROFILE, null);
     let orders = load(KEYS.ORDERS, []);
 
     const gridEl = document.getElementById('catalogGrid');
@@ -902,7 +916,7 @@
     }
 
     function startCheckout() {
-        if (!window.firebaseAuth.currentUser) {
+        if (!window.firebaseAuth || !window.firebaseAuth.currentUser) {
             cartDrawer.classList.remove('open');
             openProfile();
             return;
@@ -1029,16 +1043,17 @@
     });
 
     // ===== ПРОФИЛЬ И FIREBASE =====
-    function updateProfileDot() {
-        if (window.firebaseAuth.currentUser) profileDot.classList.add('visible'); else profileDot.classList.remove('visible');
-    }
+    window.updateProfileDot = function() {
+        if (window.firebaseAuth && window.firebaseAuth.currentUser) profileDot.classList.add('visible');
+        else profileDot.classList.remove('visible');
+    };
 
     function showAuthError(msg) {
         const el = document.getElementById('authError');
         if (el) { el.textContent = msg; el.style.display = 'block'; }
     }
 
-    function renderAuthForms() {
+    window.renderAuthForms = function() {
         profileBody.innerHTML = `
             <div id="authForms">
                 <button id="googleLoginBtn" class="profile-btn google">
@@ -1055,7 +1070,7 @@
             </div>
         `;
         bindAuthEvents();
-    }
+    };
 
     function bindAuthEvents() {
         const { signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, doc, setDoc } = window.firebaseFuncs;
@@ -1101,7 +1116,7 @@
         });
     }
 
-    function renderLoggedIn(email) {
+    window.renderLoggedIn = function(email) {
         profileBody.innerHTML = `
             <div class="profile-logged">
                 <div class="profile-avatar">👤</div>
@@ -1113,17 +1128,7 @@
         `;
         document.getElementById('logoutBtn').addEventListener('click', () => window.firebaseFuncs.signOut(window.firebaseAuth));
         document.getElementById('ordersBtn').addEventListener('click', renderOrders);
-    }
-
-    // Отслеживание состояния входа
-    window.firebaseFuncs.onAuthStateChanged(window.firebaseAuth, (user) => {
-        updateProfileDot();
-        if (user) {
-            renderLoggedIn(user.email);
-        } else {
-            renderAuthForms();
-        }
-    });
+    };
 
     function renderOrders() {
         let html = `<button class="back-to-profile" id="backToProfile">← Назад</button>`;
@@ -1151,8 +1156,8 @@
         }
         profileBody.innerHTML = html;
         document.getElementById('backToProfile').addEventListener('click', () => {
-            if (window.firebaseAuth.currentUser) renderLoggedIn(window.firebaseAuth.currentUser.email);
-            else renderAuthForms();
+            if (window.firebaseAuth && window.firebaseAuth.currentUser) window.renderLoggedIn(window.firebaseAuth.currentUser.email);
+            else window.renderAuthForms();
         });
     }
 
@@ -1169,9 +1174,8 @@
     }
 
     function openProfile() {
-        if (!window.firebaseAuth) return;
-        if (window.firebaseAuth.currentUser) renderLoggedIn(window.firebaseAuth.currentUser.email);
-        else renderAuthForms();
+        if (window.firebaseAuth && window.firebaseAuth.currentUser) window.renderLoggedIn(window.firebaseAuth.currentUser.email);
+        else window.renderAuthForms();
         profileOverlay.classList.add('visible');
         document.body.style.overflow = 'hidden';
     }
@@ -1194,18 +1198,7 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Инициализация после загрузки Firebase (небольшая задержка)
-    setTimeout(() => {
-        if (window.firebaseAuth) {
-            updateProfileDot();
-            if (window.firebaseAuth.currentUser) {
-                renderLoggedIn(window.firebaseAuth.currentUser.email);
-            } else {
-                renderAuthForms();
-            }
-        }
-    }, 1000);
-
+    // Инициализация
     renderCatalog();
     updateCartUI();
     restoreCheckout();
