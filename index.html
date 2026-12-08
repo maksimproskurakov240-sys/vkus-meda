@@ -262,25 +262,15 @@
         
         /* Cart drawer */
         .drawer {
-            position: fixed; 
-            top: 0; 
-            right: 0;
-            width: 100%; 
-            max-width: 360px;
-            height: 100dvh; 
-            background: #fff; 
-            box-shadow: -4px 0 24px rgba(0,0,0,0.12);
-            z-index: 300; 
-            display: flex; 
-            flex-direction: column; 
-            transform: translateX(100%);
+            position: fixed; top: 0; right: 0; width: 100%; max-width: 360px;
+            height: 100dvh; background: #fff; box-shadow: -4px 0 24px rgba(0,0,0,0.12);
+            z-index: 300; display: flex; flex-direction: column; transform: translateX(100%);
             transition: transform 0.25s ease;
         }
         .drawer.open { transform: translateX(0); }
         .drawer-head {
             padding: 14px 16px; border-bottom: 1px solid var(--border);
-            display: flex; justify-content: space-between; align-items: center;
-            flex-shrink: 0;
+            display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
         }
         .drawer-head strong { font-size: 0.95rem; }
         .drawer-head button { border: none; background: none; font-size: 1.1rem; cursor: pointer; }
@@ -298,13 +288,8 @@
         .cart-empty { text-align: center; padding: 32px 12px; color: var(--muted); font-size: 0.85rem; }
         .cart-empty span { display: block; font-size: 2rem; margin-bottom: 8px; }
         .drawer-foot { 
-            padding: 12px 16px; 
-            border-top: 1px solid var(--border); 
-            display: flex; 
-            flex-direction: column; 
-            gap: 8px; 
-            flex-shrink: 0;
-            background: #fff;
+            padding: 12px 16px; border-top: 1px solid var(--border); 
+            display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; background: #fff;
         }
         .cart-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.95rem; color: #111827; }
         .cart-total-value { color: var(--amber-dark); }
@@ -371,6 +356,10 @@
         }
         .profile-btn:active { background: var(--amber-dark); }
         .profile-btn.secondary { background: var(--amber-light); color: #78350f; }
+        .profile-btn.google {
+            background: #fff; color: #333; border: 1px solid #ddd;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
         .profile-logged { text-align: center; }
         .profile-avatar {
             width: 60px; height: 60px; border-radius: 50%; background: var(--amber-light);
@@ -392,9 +381,7 @@
             font-size: 0.7rem; font-weight: 700; padding: 2px 8px;
             border-radius: 20px; background: var(--amber-light); color: #78350f;
         }
-        .order-status.delivered { background: #dff0d8; color: #3c763d; }
         .order-status.cancelled { background: #f2dede; color: var(--red); }
-        .order-status.shipping { background: #d9edf7; color: #31708f; }
         .order-date { font-size: 0.72rem; color: var(--muted); margin-bottom: 6px; }
         .order-line { display: flex; justify-content: space-between; font-size: 0.78rem; color: #4b5563; padding: 2px 0; }
         .order-sum {
@@ -405,40 +392,22 @@
 
         /* Реквизиты */
         .requisites-btn {
-            width: 100%;
-            background: none;
-            border: 1px dashed var(--border);
-            border-radius: 8px;
-            padding: 6px;
-            margin-top: 8px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--amber-dark);
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background 0.2s;
+            width: 100%; background: none; border: 1px dashed var(--border);
+            border-radius: 8px; padding: 6px; margin-top: 8px;
+            font-size: 0.8rem; font-weight: 600; color: var(--amber-dark);
+            cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; transition: background 0.2s;
         }
         .requisites-btn:hover { background: var(--amber-light); }
         .requisites-content {
-            display: none;
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 10px;
-            margin-top: 6px;
-            font-size: 0.8rem;
-            color: #4b5563;
-            line-height: 1.4;
+            display: none; background: #fff; border: 1px solid var(--border);
+            border-radius: 8px; padding: 10px; margin-top: 6px;
+            font-size: 0.8rem; color: #4b5563; line-height: 1.4;
         }
         .requisites-content.open { display: block; }
         .requisites-phone {
-            font-size: 0.95rem;
-            font-weight: 800;
-            color: var(--amber-dark);
-            margin-bottom: 4px;
-            display: block;
+            font-size: 0.95rem; font-weight: 800; color: var(--amber-dark);
+            margin-bottom: 4px; display: block;
         }
 
         .orders-empty { text-align: center; padding: 24px 12px; color: var(--muted); font-size: 0.85rem; }
@@ -582,6 +551,31 @@
     </div>
 </footer>
 
+<!-- FIREBASE SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  // ВСТАВЬ СВОЙ КОНФИГ ЗДЕСЬ
+  const firebaseConfig = {
+    apiKey: "ТВОЙ_API_KEY",
+    authDomain: "ТВОЙ_PROJECT.firebaseapp.com",
+    projectId: "ТВОЙ_PROJECT_ID",
+    storageBucket: "ТВОЙ_PROJECT.appspot.com",
+    messagingSenderId: "ТВОЙ_SENDER_ID",
+    appId: "ТВОЙ_APP_ID"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.firebaseAuth = auth;
+  window.firebaseDb = db;
+  window.firebaseFuncs = { signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, onAuthStateChanged, signOut, doc, setDoc, getDoc };
+</script>
+
 <script>
     function getIllustration(type, color1, color2) {
         if (type === 'comb') {
@@ -675,19 +669,12 @@
     function remove(key) { try { localStorage.removeItem(key); } catch(e) {} }
 
     let cart = load(KEYS.CART, {});
-    // МИГРАЦИЯ СТАРОЙ КОРЗИНЫ
     for (let key in cart) {
         if (typeof cart[key] === 'number') {
             const id = parseInt(key);
             const p = PRODUCTS.find(x => x.id === id);
             if (p) {
-                cart[key] = {
-                    id: id,
-                    qty: cart[key],
-                    grams: null,
-                    pricePerUnit: p.price,
-                    unit: p.unit
-                };
+                cart[key] = { id: id, qty: cart[key], grams: null, pricePerUnit: p.price, unit: p.unit };
             } else {
                 delete cart[key];
             }
@@ -714,24 +701,17 @@
     let searchQuery = '';
     let selectedWeights = {};
 
-    // Показывать ли кнопки фасовки (для товаров с граммовками)
-    function showWeightButtons(p) {
-        return p.unit.includes('г') && !p.unit.includes('кг');
-    }
-
-    // Базовая цена за 1 грамм
+    function showWeightButtons(p) { return p.unit.includes('г') && !p.unit.includes('кг'); }
     function getBasePricePerGram(p) {
         if (p.unit === '100г') return p.price / 100;
         if (p.unit === '1г') return p.price;
         if (p.unit === '16г') return p.price / 16;
         return p.price;
     }
-
     function getPriceForProduct(p, grams) {
         if (!showWeightButtons(p)) return p.price;
         return Math.round(getBasePricePerGram(p) * grams);
     }
-
     function getWeightLabel(grams) {
         if (grams >= 1000) return (grams / 1000) + 'кг';
         return grams + 'г';
@@ -824,9 +804,7 @@
         
         if (!cart[key]) {
             cart[key] = {
-                id: id,
-                qty: 0,
-                grams: grams,
+                id: id, qty: 0, grams: grams,
                 pricePerUnit: showWeights ? getPriceForProduct(p, grams) : p.price,
                 unit: showWeights ? getWeightLabel(grams) : p.unit
             };
@@ -900,7 +878,6 @@
         document.body.style.overflow = '';
     });
 
-    // Оформление
     let checkoutTimerInterval = null;
     let checkoutDeadline = 0;
     let pendingOrderLines = null;
@@ -925,7 +902,7 @@
     }
 
     function startCheckout() {
-        if (!profile) {
+        if (!window.firebaseAuth.currentUser) {
             cartDrawer.classList.remove('open');
             openProfile();
             return;
@@ -986,12 +963,9 @@
     document.getElementById('checkoutConfirmBtn').addEventListener('click', () => {
         if (!pendingOrderLines || !pendingOrderId) return;
         const order = {
-            id: pendingOrderId,
-            createdAt: Date.now(),
-            lines: pendingOrderLines,
-            total: pendingOrderTotal,
-            status: 'Оформлен',
-            cancelled: false
+            id: pendingOrderId, createdAt: Date.now(),
+            lines: pendingOrderLines, total: pendingOrderTotal,
+            status: 'Оформлен', cancelled: false
         };
         orders.unshift(order);
         save(KEYS.ORDERS, orders);
@@ -1003,7 +977,6 @@
     });
     document.getElementById('checkoutCancelBtn').addEventListener('click', closeCheckoutAndClear);
 
-    // Модалка продукта
     let currentProductId = null;
     function openProduct(id) {
         const p = PRODUCTS.find(x => x.id === id);
@@ -1055,68 +1028,102 @@
         if (currentProductId) { addToCart(currentProductId); productOverlay.classList.remove('visible'); document.body.style.overflow = ''; }
     });
 
-    // Профиль
-    const FIXED_CODE = '123456';
+    // ===== ПРОФИЛЬ И FIREBASE =====
     function updateProfileDot() {
-        if (profile) profileDot.classList.add('visible'); else profileDot.classList.remove('visible');
+        if (window.firebaseAuth.currentUser) profileDot.classList.add('visible'); else profileDot.classList.remove('visible');
     }
-    function renderProfile() {
-        if (profile) {
-            profileBody.innerHTML = `
-                <div class="profile-logged">
-                    <div class="profile-avatar">👤</div>
-                    <div class="profile-phone">${profile.phone}</div>
-                    <div class="profile-status">✓ Аккаунт активен</div>
-                    <button class="profile-btn" id="ordersBtn">История заказов</button>
-                    <button class="profile-btn secondary" id="logoutBtn">Выйти</button>
-                </div>
-            `;
-            document.getElementById('logoutBtn').addEventListener('click', () => {
-                profile = null; remove(KEYS.PROFILE); updateProfileDot(); renderProfile();
-            });
-            document.getElementById('ordersBtn').addEventListener('click', renderOrders);
-        } else {
-            profileBody.innerHTML = `
-                <div id="stepPhone">
-                    <label class="field-label">Номер телефона</label>
-                    <input class="field-input" type="tel" id="phoneInput" placeholder="+7 999 123-45-67">
-                    <div class="field-hint">Код подтверждения: <b>123456</b></div>
-                    <button class="profile-btn" id="sendCodeBtn">Получить код</button>
-                </div>
-                <div id="stepCode" style="display:none;">
-                    <label class="field-label">Код из SMS</label>
-                    <input class="field-input" type="text" id="codeInput" placeholder="123456" maxlength="6" inputmode="numeric">
-                    <div class="field-hint">Введите <b>123456</b></div>
-                    <button class="profile-btn" id="verifyBtn">Подтвердить</button>
-                    <button class="profile-btn secondary" id="backBtn">Изменить номер</button>
-                </div>
-            `;
-            let pendingPhone = '';
-            document.getElementById('sendCodeBtn').addEventListener('click', () => {
-                const phone = document.getElementById('phoneInput').value.trim();
-                if (phone.length < 10) { document.getElementById('phoneInput').style.borderColor = '#d97706'; return; }
-                pendingPhone = phone;
-                document.getElementById('stepPhone').style.display = 'none';
-                document.getElementById('stepCode').style.display = 'block';
-                document.getElementById('codeInput').focus();
-            });
-            document.getElementById('verifyBtn').addEventListener('click', () => {
-                if (document.getElementById('codeInput').value.trim() === FIXED_CODE) {
-                    profile = { phone: pendingPhone, verified: true, createdAt: Date.now() };
-                    save(KEYS.PROFILE, profile);
-                    updateProfileDot();
-                    renderProfile();
-                } else {
-                    document.getElementById('codeInput').style.borderColor = '#d97706';
-                    document.getElementById('codeInput').value = '';
-                }
-            });
-            document.getElementById('backBtn').addEventListener('click', () => {
-                document.getElementById('stepCode').style.display = 'none';
-                document.getElementById('stepPhone').style.display = 'block';
-            });
+
+    function showAuthError(msg) {
+        const el = document.getElementById('authError');
+        if (el) { el.textContent = msg; el.style.display = 'block'; }
+    }
+
+    function renderAuthForms() {
+        profileBody.innerHTML = `
+            <div id="authForms">
+                <button id="googleLoginBtn" class="profile-btn google">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" style="vertical-align:middle; margin-right:6px;"> Войти через Google
+                </button>
+                <div style="text-align:center; margin:12px 0; color:#9a8a78; font-size:0.8rem;">или</div>
+                <label class="field-label">Email</label>
+                <input class="field-input" type="email" id="emailInput" placeholder="you@example.com">
+                <label class="field-label">Пароль</label>
+                <input class="field-input" type="password" id="passwordInput" placeholder="Минимум 6 символов">
+                <button id="emailRegisterBtn" class="profile-btn">Зарегистрироваться</button>
+                <button id="emailLoginBtn" class="profile-btn secondary">У меня уже есть аккаунт</button>
+                <div id="authError" style="color:#a94442;font-size:0.8rem;margin-top:8px;display:none;"></div>
+            </div>
+        `;
+        bindAuthEvents();
+    }
+
+    function bindAuthEvents() {
+        const { signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, doc, setDoc } = window.firebaseFuncs;
+        const auth = window.firebaseAuth;
+        const db = window.firebaseDb;
+
+        async function saveUserToFirestore(user) {
+            await setDoc(doc(db, "users", user.uid), {
+                email: user.email,
+                uid: user.uid,
+                createdAt: new Date().toISOString()
+            }, { merge: true });
         }
+
+        document.getElementById('googleLoginBtn').addEventListener('click', async () => {
+            try {
+                const provider = new GoogleAuthProvider();
+                const result = await signInWithPopup(auth, provider);
+                await saveUserToFirestore(result.user);
+            } catch (e) { showAuthError(e.message); }
+        });
+
+        document.getElementById('emailRegisterBtn').addEventListener('click', async () => {
+            const email = document.getElementById('emailInput').value.trim();
+            const password = document.getElementById('passwordInput').value;
+            if (!email || password.length < 6) return showAuthError('Введите email и пароль (мин. 6 символов)');
+            try {
+                const result = await createUserWithEmailAndPassword(auth, email, password);
+                await sendEmailVerification(result.user);
+                await saveUserToFirestore(result.user);
+                alert('Письмо с подтверждением отправлено на ' + email);
+            } catch (e) { showAuthError(e.message); }
+        });
+
+        document.getElementById('emailLoginBtn').addEventListener('click', async () => {
+            const email = document.getElementById('emailInput').value.trim();
+            const password = document.getElementById('passwordInput').value;
+            try {
+                const result = await signInWithEmailAndPassword(auth, email, password);
+                if (!result.user.emailVerified) alert('Подтвердите почту. Проверьте письмо.');
+                await saveUserToFirestore(result.user);
+            } catch (e) { showAuthError(e.message); }
+        });
     }
+
+    function renderLoggedIn(email) {
+        profileBody.innerHTML = `
+            <div class="profile-logged">
+                <div class="profile-avatar">👤</div>
+                <div class="profile-phone">${email}</div>
+                <div class="profile-status">✓ Аккаунт активен</div>
+                <button class="profile-btn" id="ordersBtn">История заказов</button>
+                <button class="profile-btn secondary" id="logoutBtn">Выйти</button>
+            </div>
+        `;
+        document.getElementById('logoutBtn').addEventListener('click', () => window.firebaseFuncs.signOut(window.firebaseAuth));
+        document.getElementById('ordersBtn').addEventListener('click', renderOrders);
+    }
+
+    // Отслеживание состояния входа
+    window.firebaseFuncs.onAuthStateChanged(window.firebaseAuth, (user) => {
+        updateProfileDot();
+        if (user) {
+            renderLoggedIn(user.email);
+        } else {
+            renderAuthForms();
+        }
+    });
 
     function renderOrders() {
         let html = `<button class="back-to-profile" id="backToProfile">← Назад</button>`;
@@ -1131,10 +1138,8 @@
                     <div class="order-date">${date}</div>
                     ${o.lines.map(l => `<div class="order-line"><span>${l.name}${l.unit ? ' (' + l.unit + ')' : ''} × ${l.qty}</span><span>${(l.price * l.qty).toLocaleString()} ₽</span></div>`).join('')}
                     <div class="order-sum"><span>Итого</span><span>${o.total.toLocaleString()} ₽</span></div>
-                    
                     <button class="requisites-btn" onclick="toggleRequisites(this)">
-                        <span>Реквизиты</span>
-                        <span class="arrow">▾</span>
+                        <span>Реквизиты</span><span class="arrow">▾</span>
                     </button>
                     <div class="requisites-content">
                         <span class="requisites-phone">8 903-280-04-41</span>
@@ -1145,7 +1150,10 @@
             html += `</div>`;
         }
         profileBody.innerHTML = html;
-        document.getElementById('backToProfile').addEventListener('click', renderProfile);
+        document.getElementById('backToProfile').addEventListener('click', () => {
+            if (window.firebaseAuth.currentUser) renderLoggedIn(window.firebaseAuth.currentUser.email);
+            else renderAuthForms();
+        });
     }
 
     function toggleRequisites(btn) {
@@ -1160,7 +1168,14 @@
         }
     }
 
-    function openProfile() { renderProfile(); profileOverlay.classList.add('visible'); document.body.style.overflow = 'hidden'; }
+    function openProfile() {
+        if (!window.firebaseAuth) return;
+        if (window.firebaseAuth.currentUser) renderLoggedIn(window.firebaseAuth.currentUser.email);
+        else renderAuthForms();
+        profileOverlay.classList.add('visible');
+        document.body.style.overflow = 'hidden';
+    }
+    
     document.getElementById('profileIcon').addEventListener('click', openProfile);
     document.getElementById('profileClose').addEventListener('click', () => { profileOverlay.classList.remove('visible'); document.body.style.overflow = ''; });
 
@@ -1179,9 +1194,20 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
+    // Инициализация после загрузки Firebase (небольшая задержка)
+    setTimeout(() => {
+        if (window.firebaseAuth) {
+            updateProfileDot();
+            if (window.firebaseAuth.currentUser) {
+                renderLoggedIn(window.firebaseAuth.currentUser.email);
+            } else {
+                renderAuthForms();
+            }
+        }
+    }, 1000);
+
     renderCatalog();
     updateCartUI();
-    updateProfileDot();
     restoreCheckout();
 </script>
 
