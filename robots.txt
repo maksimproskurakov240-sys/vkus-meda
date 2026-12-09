@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://твой-сайт.pages.dev/sitemap.xml
+Sitemap: https://vkus-meda.maksimproskurakov240.workers.dev/
