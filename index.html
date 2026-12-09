@@ -466,7 +466,7 @@
         <button class="filter-btn" data-filter="honey">Мёд</button>
         <button class="filter-btn" data-filter="bee">Пчелопродукты</button>
     </div>
-    <input type="text" class="search-input" id="searchInput" placeholder="Поиск по названию или свойствам...">
+    <input type="text" class="search-input" id="searchInput" placeholder="Поиск по названию или свойствам..." autocomplete="off">
 </div>
 
 <div class="count-bar" id="productsCount"></div>
@@ -914,6 +914,10 @@
             openProfile();
             return;
         }
+        if (!window.firebaseAuth.currentUser.emailVerified) {
+            alert('Пожалуйста, подтвердите вашу почту по ссылке из письма перед оформлением заказа.');
+            return;
+        }
         const keys = Object.keys(cart);
         if (keys.length === 0) return;
 
@@ -1037,8 +1041,11 @@
 
     // ===== ПРОФИЛЬ И FIREBASE =====
     window.updateProfileDot = function() {
-        if (window.firebaseAuth && window.firebaseAuth.currentUser) profileDot.classList.add('visible');
-        else profileDot.classList.remove('visible');
+        if (window.firebaseAuth && window.firebaseAuth.currentUser && window.firebaseAuth.currentUser.emailVerified) {
+            profileDot.classList.add('visible');
+        } else {
+            profileDot.classList.remove('visible');
+        }
     };
 
     function showAuthError(msg) {
@@ -1095,6 +1102,7 @@
                 await sendEmailVerification(result.user);
                 await saveUserToFirestore(result.user);
                 alert('Письмо с подтверждением отправлено на ' + email + '. Перейдите по ссылке в письме, затем войдите.');
+                window.firebaseFuncs.signOut(auth);
             } catch (e) { showAuthError(e.message); }
         });
 
@@ -1103,7 +1111,11 @@
             const password = document.getElementById('passwordInput').value;
             try {
                 const result = await signInWithEmailAndPassword(auth, email, password);
-                if (!result.user.emailVerified) alert('Подтвердите почту. Проверьте письмо.');
+                if (!result.user.emailVerified) {
+                    alert('Вы не подтвердили почту. Перейдите по ссылке в письме.');
+                    window.firebaseFuncs.signOut(auth);
+                    return;
+                }
                 await saveUserToFirestore(result.user);
             } catch (e) { showAuthError(e.message); }
         });
@@ -1149,7 +1161,7 @@
         }
         profileBody.innerHTML = html;
         document.getElementById('backToProfile').addEventListener('click', () => {
-            if (window.firebaseAuth && window.firebaseAuth.currentUser) window.renderLoggedIn(window.firebaseAuth.currentUser.email);
+            if (window.firebaseAuth && window.firebaseAuth.currentUser && window.firebaseAuth.currentUser.emailVerified) window.renderLoggedIn(window.firebaseAuth.currentUser.email);
             else window.renderAuthForms();
         });
     }
@@ -1167,8 +1179,11 @@
     }
 
     function openProfile() {
-        if (window.firebaseAuth && window.firebaseAuth.currentUser) window.renderLoggedIn(window.firebaseAuth.currentUser.email);
-        else window.renderAuthForms();
+        if (window.firebaseAuth && window.firebaseAuth.currentUser && window.firebaseAuth.currentUser.emailVerified) {
+            window.renderLoggedIn(window.firebaseAuth.currentUser.email);
+        } else {
+            window.renderAuthForms();
+        }
         profileOverlay.classList.add('visible');
         document.body.style.overflow = 'hidden';
     }
