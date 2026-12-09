@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>Вкус Мёда — натуральный мёд с пасек России</title>
     <style>
+        /* ... стили остаются без изменений ... */
         :root {
             --amber: #d97706;
             --amber-dark: #b45309;
@@ -208,7 +209,6 @@
         }
         .btn-primary:hover { background: var(--amber-dark); }
         
-        /* Фасовка */
         .weight-selector {
             display: flex;
             gap: 4px;
@@ -235,7 +235,6 @@
         }
         .weight-btn:active { transform: scale(0.96); }
 
-        /* Overlay */
         .overlay {
             display: none; position: fixed; inset: 0;
             background: rgba(62, 46, 31, 0.4); backdrop-filter: blur(3px);
@@ -260,7 +259,6 @@
             font-size: 1.1rem; cursor: pointer; z-index: 2;
         }
         
-        /* Cart drawer */
         .drawer {
             position: fixed; top: 0; right: 0; width: 100%; max-width: 360px;
             height: 100dvh; background: #fff; box-shadow: -4px 0 24px rgba(0,0,0,0.12);
@@ -300,7 +298,6 @@
         .checkout-btn:active { background: var(--amber-dark); }
         .checkout-btn:disabled { background: #e5e7eb; color: #9ca3af; cursor: default; }
         
-        /* Checkout modal */
         .checkout-modal {
             background: #fff; border-radius: 20px; max-width: 380px; width: 100%;
             padding: 26px 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.15);
@@ -329,7 +326,6 @@
         }
         .checkout-cancel-btn:active { background: #e8cfcf; }
         
-        /* Profile */
         .profile-panel {
             background: #fff; border-radius: 20px; max-width: 400px; width: 100%;
             max-height: 85vh; display: flex; flex-direction: column;
@@ -369,7 +365,6 @@
         .profile-phone { font-size: 1.05rem; font-weight: 700; margin-bottom: 3px; }
         .profile-status { font-size: 0.85rem; color: var(--green); font-weight: 600; margin-bottom: 18px; }
         
-        /* Orders */
         .orders-list { margin-top: 6px; }
         .order-card {
             background: var(--bg); border: 1px solid var(--border);
@@ -390,7 +385,6 @@
             font-size: 0.85rem;
         }
 
-        /* Реквизиты */
         .requisites-btn {
             width: 100%; background: none; border: 1px dashed var(--border);
             border-radius: 8px; padding: 6px; margin-top: 8px;
@@ -414,7 +408,6 @@
         .orders-empty span { display: block; font-size: 1.8rem; margin-bottom: 6px; }
         .back-to-profile { background: none; border: none; color: var(--amber-dark); font-size: 0.85rem; font-weight: 600; cursor: pointer; margin-bottom: 10px; padding: 0; }
         
-        /* Footer */
         footer {
             background: #fff; border-top: 1px solid var(--border);
             padding: 20px 18px 24px; margin-top: auto;
@@ -1065,7 +1058,7 @@
                 <label class="field-label">Пароль</label>
                 <input class="field-input" type="password" id="passwordInput" placeholder="Минимум 6 символов">
                 <button id="emailRegisterBtn" class="profile-btn">Зарегистрироваться</button>
-                <button id="emailLoginBtn" class="profile-btn secondary">У меня уже есть аккаунт</button>
+                <button id="emailLoginBtn" class="profile-btn secondary">Войти</button>
                 <div id="authError" style="color:#a94442;font-size:0.8rem;margin-top:8px;display:none;"></div>
             </div>
         `;
@@ -1101,7 +1094,7 @@
                 const result = await createUserWithEmailAndPassword(auth, email, password);
                 await sendEmailVerification(result.user);
                 await saveUserToFirestore(result.user);
-                alert('Письмо с подтверждением отправлено на ' + email);
+                alert('Письмо с подтверждением отправлено на ' + email + '. Перейдите по ссылке в письме, затем войдите.');
             } catch (e) { showAuthError(e.message); }
         });
 
