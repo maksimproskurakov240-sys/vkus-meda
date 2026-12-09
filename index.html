@@ -3,9 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>Вкус Мёда — натуральный мёд с пасек России</title>
+    
+    <!-- ===== SEO: БАЗОВЫЕ МЕТА-ТЕГИ ===== -->
+    <title>Вкус Мёда — купить натуральный мёд в Москве с пасек России</title>
+    <meta name="description" content="Натуральный мёд с пасек России. Купить мёд в Москве: липовый, гречишный, акациевый, горный и другие сорта. Продукты пчеловодства: перга, прополис, пыльца. Доставка.">
+    <meta name="keywords" content="купить мед в москве, натуральный мед, липовый мед, гречишный мед, мед с пасеки, продукты пчеловодства, перга, прополис">
+    
+    <!-- ===== SEO: ПОДТВЕРЖДЕНИЕ ПРАВ В ПОИСКОВИКАХ ===== -->
+    <!-- Вставь сюда мета-тег из Google Search Console (шаг "HTML-тег") -->
+    <!-- <meta name="google-site-verification" content="ТВОЙ_КОД_ОТ_GOOGLE" /> -->
+    
+    <!-- Вставь сюда мета-тег из Яндекс Вебмастера (шаг "Мета-тег") -->
+    <!-- <meta name="yandex-verification" content="ТВОЙ_КОД_ОТ_ЯНДЕКСА" /> -->
+
+    <!-- ===== SEO: МИКРОРАЗМЕТКА (SCHEMA.ORG) ===== -->
+    <!-- Она помогает поисковикам понять, что это магазин с товарами и ценами -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "Вкус Мёда",
+      "image": "https://твой-сайт.com/logo.jpg",
+      "description": "Натуральный мёд с пасек России и продукты пчеловодства",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1-я Останкинская улица, д.7А, строение 14",
+        "addressLocality": "Москва",
+        "addressCountry": "RU"
+      },
+      "telephone": "+7-903-280-04-41",
+      "openingHours": "Mo-Su 11:00-19:00",
+      "priceRange": "₽₽"
+    }
+    </script>
+
     <style>
-        /* ... стили остаются без изменений ... */
         :root {
             --amber: #d97706;
             --amber-dark: #b45309;
@@ -457,7 +489,7 @@
 
 <section class="hero">
     <h1>Натуральный мёд с пасек России</h1>
-    <p>Отборные сорта мёда и продукты пчеловодства без термообработки и добавок</p>
+    <p>Отборные сорта мёда и продукты пчеловодства без термообработки и добавок. Купить мёд в Москве с доставкой.</p>
 </section>
 
 <div class="controls">
@@ -550,7 +582,6 @@
   import { getAuth, signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
   import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-  // ВСТАВЬ СВОЙ КОНФИГ ЗДЕСЬ
   const firebaseConfig = {
     apiKey: "AIzaSyBEyvNGeh0QkhRh9w5b2MLcmRIbK5uFZso",
     authDomain: "vkus-meda.firebaseapp.com",
@@ -569,15 +600,14 @@
     window.firebaseDb = db;
     window.firebaseFuncs = { signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, onAuthStateChanged, signOut, doc, setDoc, getDoc };
 
-    // Отслеживаем состояние входа
     onAuthStateChanged(auth, (user) => {
-        window.currentFirebaseUser = user;
-        if (window.updateProfileDot) window.updateProfileDot();
-        if (user) {
-            if (window.renderLoggedIn) window.renderLoggedIn(user.email);
-        } else {
-            if (window.renderAuthForms) window.renderAuthForms();
-        }
+      window.currentFirebaseUser = user;
+      if (window.updateProfileDot) window.updateProfileDot();
+      if (user) {
+        if (window.renderLoggedIn) window.renderLoggedIn(user.email);
+      } else {
+        if (window.renderAuthForms) window.renderAuthForms();
+      }
     });
   } catch(e) {
     console.error("Firebase init error:", e);
